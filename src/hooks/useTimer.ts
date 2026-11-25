@@ -197,9 +197,9 @@ export function useTimer() {
             } else if (nextPhase === "exercise") {
                 playSound(1200, 0.9, 1.0, 1, 0.005);
             } else if (nextPhase === "rest") {
-                playSound(1200, 1.5, 0.5, 8, 0.005);
+                playSound(1200, 1.2, 0.5, 5, 0.005);
             } else if (nextPhase === "finished") {
-                playSound(1200, 1.5, 0.5, 8, 0.005);
+                playSound(1200, 1.2, 0.5, 5, 0.005);
             }
         },
         [getPhaseDuration, playSound]
@@ -300,9 +300,9 @@ export function useTimer() {
 
             const normalizedConfig = {
                 preparationTime: Math.max(0, Math.floor(newConfig.preparationTime)),
-                exerciseTime: Math.max(1, Math.floor(newConfig.exerciseTime)),
+                exerciseTime: Math.max(0, Math.floor(newConfig.exerciseTime)),
                 restTime: Math.max(0, Math.floor(newConfig.restTime)),
-                rounds: Math.max(1, Math.floor(newConfig.rounds))
+                rounds: Math.max(0, Math.floor(newConfig.rounds))
             };
 
             setConfig(normalizedConfig);
@@ -369,6 +369,12 @@ export function useTimer() {
 
     const phaseLabel = PHASE_LABELS[phase];
 
+    const canStart =
+        config.preparationTime > 0 &&
+        config.exerciseTime > 0 &&
+        config.restTime > 0 &&
+        config.rounds > 0;
+
     return {
         config,
         phase,
@@ -380,6 +386,7 @@ export function useTimer() {
         pause,
         reset,
         skip,
-        updateConfig
+        updateConfig,
+        canStart
     };
 }
