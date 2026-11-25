@@ -26,6 +26,7 @@ interface TimerProps {
     onPause: () => void;
     onReset: () => void;
     onSkip: () => void;
+    canStart: boolean;
 }
 
 const PHASE_COLORS: Record<TimerPhase, string> = {
@@ -54,7 +55,8 @@ export default function Timer({
     onStart,
     onPause,
     onReset,
-    onSkip
+    onSkip,
+    canStart
 }: TimerProps) {
     const minutes = Math.floor(secondsLeft / 60);
     const seconds = secondsLeft % 60;
@@ -109,7 +111,7 @@ export default function Timer({
                 >
                     <RotateCcw size={20} />
                 </button>
-                
+
                 {isRunning ? (
                     <button className="timer-button primary" onClick={onPause}>
                         <Pause size={21} />
@@ -119,7 +121,7 @@ export default function Timer({
                     <button
                         className="timer-button primary"
                         onClick={onStart}
-                        disabled={phase === "finished"}
+                        disabled={!canStart || phase === "finished"}
                     >
                         <Play size={21} />
                         {phase === "idle" ? "Iniciar treino" : "Continuar"}

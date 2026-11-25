@@ -42,7 +42,8 @@ function TimeInput({ label, value, icon, disabled, onChange, min = 0 }: TimeInpu
             <div className="time-inputs">
                 <div className="time-input-group">
                     <input
-                        type="number"
+                        type="text"
+                        inputMode="numeric"
                         min={0}
                         value={minutes}
                         disabled={disabled}
@@ -55,7 +56,8 @@ function TimeInput({ label, value, icon, disabled, onChange, min = 0 }: TimeInpu
 
                 <div className="time-input-group">
                     <input
-                        type="number"
+                        type="text"
+                        inputMode="numeric"
                         min={0}
                         max={59}
                         value={seconds.toString().padStart(2, "0")}
@@ -102,7 +104,6 @@ export default function TimerSettings({ config, disabled, onChange }: TimerSetti
                     value={config.exerciseTime}
                     icon={<Dumbbell size={18} />}
                     disabled={disabled}
-                    min={1}
                     onChange={(value) => updateField("exerciseTime", value)}
                 />
 
@@ -125,15 +126,16 @@ export default function TimerSettings({ config, disabled, onChange }: TimerSetti
                     <input
                         id="rounds"
                         className="rounds-input"
-                        type="number"
-                        min={1}
+                        type="text"
+                        inputMode="numeric"
+                        min={0}
                         max={99}
                         value={config.rounds}
                         disabled={disabled}
                         onChange={(e) =>
                             updateField(
                                 "rounds",
-                                Math.min(99, Math.max(1, Number(e.target.value) || 1))
+                                Math.min(99, Math.max(0, Number(e.target.value) || 0))
                             )
                         }
                     />

@@ -17,7 +17,8 @@ function App() {
         pause,
         reset,
         skip,
-        updateConfig
+        updateConfig,
+        canStart
     } = useTimer();
 
     return (
@@ -35,6 +36,7 @@ function App() {
                         onPause={pause}
                         onReset={reset}
                         onSkip={skip}
+                        canStart={canStart}
                     />
 
                     <TimerSettings config={config} disabled={isRunning} onChange={updateConfig} />
