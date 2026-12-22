@@ -72,7 +72,10 @@ function TimeInput({ label, value, icon, disabled, onChange, min = 0 }: TimeInpu
 }
 
 export default function TimerSettings({ config, disabled, onChange }: TimerSettingsProps) {
-    const updateField = (field: keyof TimerConfig, value: number) => {
+    const updateField = <K extends keyof TimerConfig>(
+        field: K,
+        value: TimerConfig[K]
+    ) => {
         onChange({
             ...config,
             [field]: value
