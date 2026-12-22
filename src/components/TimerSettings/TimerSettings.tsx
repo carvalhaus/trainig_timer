@@ -140,6 +140,18 @@ export default function TimerSettings({ config, disabled, onChange }: TimerSetti
                         }
                     />
                 </div>
+
+                <div className="setting-field adcc-setting">
+                    <label className="adcc-checkbox">
+                        <input
+                            type="checkbox"
+                            checked={config.adcc}
+                            disabled={disabled}
+                            onChange={(e) => updateField("adcc", e.target.checked)}
+                        />
+                        <span>ADCC</span>
+                    </label>
+                </div>
             </div>
 
             {disabled && (

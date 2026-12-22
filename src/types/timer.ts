@@ -5,6 +5,7 @@ export interface TimerConfig {
     exerciseTime: number;
     restTime: number;
     rounds: number;
+    adcc: boolean;
 }
 
 export interface TimerState {

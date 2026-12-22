@@ -112,6 +112,35 @@
   margin: 20px 0 0;
 }
 
+.adcc-setting {
+    gap: 8px;
+}
+
+.adcc-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.adcc-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: #038291;
+    cursor: pointer;
+}
+
+.adcc-checkbox input:disabled {
+    cursor: not-allowed;
+}
+
+.adcc-setting p {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
 @media (max-width: 480px) {
   .settings-fields {
     grid-template-columns: 1fr;

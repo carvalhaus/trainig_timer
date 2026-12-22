@@ -6,7 +6,8 @@ const DEFAULT_CONFIG: TimerConfig = {
     preparationTime: 5,
     exerciseTime: 300,
     restTime: 60,
-    rounds: 20
+    rounds: 20,
+    adcc: false
 };
 
 const PHASE_LABELS: Record<TimerPhase, string> = {
@@ -48,6 +49,24 @@ export function useTimer() {
     const lastCountdownRef = useRef<string | null>(null);
 
     const wakeLockRef = useRef<WakeLockSentinel | null>(null);
+
+    const lastPointsRoundRef = useRef<number | null>(null);
+    const pointsAudioRef = useRef<HTMLAudioElement | null>(null);
+
+    const playPointsSound = useCallback(() => {
+        if (!pointsAudioRef.current) {
+            pointsAudioRef.current = new Audio("/sounds/points.mp3");
+        }
+
+        const audio = pointsAudioRef.current;
+        
+        audio.volume = 1;
+        audio.currentTime = 0;
+
+        void audio.play().catch((error) => {
+            console.error("Erro ao reproduzir POINTS:", error);
+        });
+    }, []);
 
     useEffect(() => {
         configRef.current = config;
@@ -302,7 +321,8 @@ export function useTimer() {
                 preparationTime: Math.max(0, Math.floor(newConfig.preparationTime)),
                 exerciseTime: Math.max(0, Math.floor(newConfig.exerciseTime)),
                 restTime: Math.max(0, Math.floor(newConfig.restTime)),
-                rounds: Math.max(0, Math.floor(newConfig.rounds))
+                rounds: Math.max(0, Math.floor(newConfig.rounds)),
+                adcc: Boolean(newConfig.adcc)
             };
 
             setConfig(normalizedConfig);
@@ -324,6 +344,17 @@ export function useTimer() {
             if (deadlineRef.current === null) return;
 
             const remaining = deadlineRef.current - Date.now();
+
+            if (
+                phaseRef.current === "exercise" &&
+                configRef.current.adcc &&
+                remaining > 0 &&
+                remaining <= configRef.current.exerciseTime * 500 &&
+                lastPointsRoundRef.current !== roundRef.current
+            ) {
+                lastPointsRoundRef.current = roundRef.current;
+                playPointsSound();
+            }
 
             if (remaining <= 0) {
                 advancePhase();
@@ -348,7 +379,7 @@ export function useTimer() {
         }, 100);
 
         return () => window.clearInterval(interval);
-    }, [isRunning, advancePhase, getPhaseDuration]);
+    }, [isRunning, advancePhase, getPhaseDuration, playPointsSound]);
 
     useEffect(() => {
         if (!isRunning || secondsLeft <= 0 || secondsLeft > 3) {
