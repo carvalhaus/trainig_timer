@@ -6,8 +6,12 @@ import {
     Dumbbell,
     Coffee,
     Clock,
-    CheckCircle
+    CheckCircle,
+    Maximize,
+    Minimize
 } from "lucide-react";
+
+import { useEffect, useRef, useState } from "react";
 
 import type { TimerPhase } from "../../types/timer";
 
@@ -68,11 +72,50 @@ export default function Timer({
 
     const color = PHASE_COLORS[phase];
 
+    const timerRef = useRef<HTMLElement>(null);
+    const [isFullscreen, setIsFullscreen] = useState(false);
+
+    useEffect(() => {
+        const handleFullscreenChange = () => {
+        setIsFullscreen(document.fullscreenElement === timerRef.current);
+    };
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+
+    return () => {
+            document.removeEventListener("fullscreenchange", handleFullscreenChange);
+        };
+    }, []);
+
+    const toggleFullscreen = async () => {
+        try {
+            if (!document.fullscreenElement) {
+                await timerRef.current?.requestFullscreen();
+            } else {
+                await document.exitFullscreen();
+            }
+        } catch (error) {
+            console.error("Não foi possível alternar a tela cheia:", error);
+        }
+    };
+
     return (
         <section
+            ref={timerRef}
             className={`timer-card phase-${phase}`}
             style={{ "--phase-color": color } as React.CSSProperties}
         >
+            <button
+                className="fullscreen-button"
+                onClick={toggleFullscreen}
+                title={isFullscreen ? "Sair da tela cheia" : "Tela cheia"}
+            >
+                {isFullscreen ? (
+                    <Minimize size={22} />
+                ) : (
+                    <Maximize size={22} />
+                )}
+            </button>
             <div className="timer-phase">
                 <span className="phase-icon">{PHASE_ICONS[phase]}</span>
 
