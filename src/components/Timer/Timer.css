@@ -191,10 +191,6 @@
     overflow-y: auto;
 }
 
-.timer-card:fullscreen {
-    background: #242424;
-}
-
 @media (max-width: 480px) {
   .timer-card {
     padding: 12px 12px;
